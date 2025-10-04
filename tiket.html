@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>MANCUP XVII ~ KALTENG-SEL</title>
+  <title>FutsalPass Tracker — Manajemen Tiket Manual</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
@@ -48,8 +48,8 @@
             <div class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-cyan-500 ring-2 ring-white"></div>
           </div>
           <div>
-            <h1 class="text-white text-2xl gmd:text-3xl font-extrabold tracking-tight">MANCUP XVII Tracker</h1>
-            <p class="text-cyan-100 text-sm font-semibold">Manajemen Tiket MANCUP XVII</p>
+            <h1 class="text-white text-2xl md:text-3xl font-extrabold tracking-tight">FutsalPass Tracker</h1>
+            <p class="text-cyan-100 text-sm font-semibold">Manajemen Tiket Manual — Cepat & Andal</p>
           </div>
         </div>
 
@@ -69,13 +69,13 @@
       <div class="absolute inset-0 opacity-20 bg-[radial-gradient(circle_at_20%_20%,#22d3ee,transparent_40%),radial-gradient(circle_at_80%_0%,#fbbf24,transparent_35%)]"></div>
       <div class="relative flex flex-col md:flex-row md:items-center justify-between">
         <div class="mb-3 md:mb-0">
-          <h2 class="text-xl font-extrabold">Aktivasi Manual</h2>
-          <p class="text-cyan-100 text-sm">Sistem ini hanya menggunakan ID tiket (contoh: FT0001, FT0002).</p>
+          <h2 class="text-xl font-extrabold">Fokus Aktivasi Manual</h2>
+          <p class="text-cyan-100 text-sm">Tidak ada fitur scan & pembuatan QR. Sistem ini hanya menggunakan ID tiket (contoh: FT0001, FT0002).</p>
         </div>
         <div class="flex items-center gap-2 text-xs md:text-sm">
           <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20">Kompatibel di semua perangkat</span>
           <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20">Cepat & responsif</span>
-          <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20">Ekspor CSV</span>
+          <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20">Ekspor CSV harian & penuh</span>
         </div>
       </div>
     </div>
@@ -95,7 +95,7 @@
           <form id="createForm" class="space-y-4">
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-2">Nama Pembeli</label>
-              <input id="buyerName" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/20 transition" placeholder="Contoh: Agus" required>
+              <input id="buyerName" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/20 transition" placeholder="Contoh: John Doe" required>
             </div>
             <div>
               <label class="block text-sm font-semibold text-slate-700 mb-2">Jenis Tiket</label>
@@ -103,7 +103,7 @@
                 <option value="">Pilih jenis</option>
                 <option value="Reguler">Reguler</option>
                 <option value="VIP">VIP</option>
-                <option value="Siswa/I MAN Kapuas">Siswa/I MAN Kapuas</option>
+                <option value="Tim Peserta">Tim Peserta</option>
                 <option value="Official">Official</option>
                 <option value="Media">Media</option>
               </select>
@@ -151,7 +151,7 @@
             <div class="absolute inset-0 shimmer opacity-60"></div>
             <div class="relative">
               <p class="text-slate-500 text-sm">Catatan</p>
-              <p class="font-semibold text-slate-800">Semua proses memakai ID tiket.</p>
+              <p class="font-semibold text-slate-800">Fitur scan & pembuatan QR dihilangkan sesuai permintaan. Semua proses memakai ID tiket.</p>
             </div>
           </div>
         </div>
@@ -296,13 +296,37 @@
                 <p class="text-slate-500 text-sm">Set manual berapa hari sudah terpakai</p>
               </div>
             </div>
-            <div class="space-y-3">
+            <div class="space-y-4">
+              <!-- Manual Single Edit -->
               <div class="flex gap-3">
                 <input id="editTicketId" class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/20 transition" placeholder="ID Tiket (contoh: FT0001)">
                 <input id="editUsedDays" type="number" min="0" max="30" class="w-24 px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/20 transition" placeholder="Hari">
                 <button id="btnEditUsage" class="px-4 py-3 rounded-xl bg-purple-600 text-white font-bold hover:bg-purple-500 transition">Set</button>
               </div>
+              
+              <!-- CSV Bulk Edit -->
+              <div class="border-t pt-4">
+                <div class="flex items-center justify-between mb-3">
+                  <h4 class="font-bold text-slate-800">Update Massal via CSV</h4>
+                  <button id="btnDownloadUpdateTemplate" class="px-3 py-2 rounded-lg bg-amber-400 text-slate-900 text-sm font-bold hover:bg-amber-300">Template CSV</button>
+                </div>
+                <div class="flex gap-3">
+                  <input id="updateCsvFile" type="file" accept=".csv" class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-purple-500 focus:ring-4 focus:ring-purple-500/20 transition bg-white">
+                  <button id="btnProcessUpdateCSV" class="px-4 py-3 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-500 transition">Update</button>
+                </div>
+                <p class="text-xs text-slate-500 mt-2">Format CSV: ID Tiket, Hari Terpakai (contoh: FT0001,3)</p>
+              </div>
+              
               <p class="text-xs text-slate-500">Contoh: ID "FT0001" hari "2" = tiket sudah terpakai 2 hari. Aktivasi harian tetap maksimal 1x per hari.</p>
+            </div>
+            
+            <!-- Update Results -->
+            <div id="updateResults" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="flex items-center gap-2 mb-2">
+                <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold">✓</div>
+                <h5 class="font-bold text-emerald-800">Hasil Update Massal</h5>
+              </div>
+              <div id="updateStats" class="text-sm text-emerald-700"></div>
             </div>
           </div>
         </div>
@@ -999,6 +1023,148 @@
       refreshAllDashboard();
     });
 
+    // Download update template CSV
+    $('btnDownloadUpdateTemplate').addEventListener('click', () => {
+      const header = 'ID Tiket,Hari Terpakai\n';
+      const sample = [
+        'FT0001,2',
+        'FT0002,0',
+        'FT0003,5',
+        'FT0004,1',
+        'FT0005,3'
+      ].join('\n');
+      const blob = new Blob([header + sample], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'template_update_penggunaan.csv';
+      a.click();
+      showToast('Template update CSV diunduh', 'success');
+    });
+
+    // Process update CSV
+    $('btnProcessUpdateCSV').addEventListener('click', () => {
+      const file = $('updateCsvFile').files[0];
+      if (!file) return showToast('Pilih file CSV dulu', 'warning');
+      if (!file.name.toLowerCase().endsWith('.csv')) return showToast('File harus .csv', 'error');
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const csv = e.target.result;
+          const lines = csv.split(/\r?\n/).filter(l => l.trim().length > 0);
+          if (lines.length <= 1) {
+            showToast('CSV kosong atau tanpa data', 'warning');
+            return;
+          }
+
+          const results = { updated: [], notFound: [], invalid: [], errors: [] };
+
+          for (let i = 1; i < lines.length; i++) {
+            const line = lines[i].trim();
+            if (!line) continue;
+
+            const [ticketId, usedDaysStr] = line.split(',').map(s => s.trim().replace(/^"(.*)"$/, '$1'));
+            
+            if (!ticketId || !usedDaysStr) {
+              results.errors.push(`Baris ${i + 1}: Format tidak valid`);
+              continue;
+            }
+
+            if (!tickets[ticketId]) {
+              results.notFound.push(ticketId);
+              continue;
+            }
+
+            const newUsedDays = parseInt(usedDaysStr, 10);
+            if (isNaN(newUsedDays) || newUsedDays < 0) {
+              results.invalid.push(`${ticketId}: "${usedDaysStr}" bukan angka valid`);
+              continue;
+            }
+
+            const ticket = tickets[ticketId];
+            if (newUsedDays > ticket.maxDays) {
+              results.invalid.push(`${ticketId}: ${newUsedDays} melebihi maksimal ${ticket.maxDays} hari`);
+              continue;
+            }
+
+            const oldUsed = ticket.usedDays;
+            ticket.usedDays = newUsedDays;
+            tickets[ticketId] = ticket;
+            results.updated.push({ id: ticketId, old: oldUsed, new: newUsedDays, name: ticket.buyerName });
+          }
+
+          save();
+          renderUpdateResults(results);
+          $('updateCsvFile').value = '';
+          refreshAllDashboard();
+          
+          const totalProcessed = results.updated.length + results.notFound.length + results.invalid.length + results.errors.length;
+          showToast(`Update selesai: ${results.updated.length}/${totalProcessed} berhasil`, results.updated.length > 0 ? 'success' : 'warning');
+        } catch (err) {
+          console.error(err);
+          showToast('Gagal memproses CSV update', 'error');
+        }
+      };
+      reader.onerror = () => showToast('Gagal membaca file', 'error');
+      reader.readAsText(file, 'UTF-8');
+    });
+
+    function renderUpdateResults(results) {
+      const box = $('updateResults');
+      const stats = $('updateStats');
+      
+      const { updated, notFound, invalid, errors } = results;
+      const total = updated.length + notFound.length + invalid.length + errors.length;
+      
+      let content = `
+        <div class="grid md:grid-cols-4 gap-3 mb-3">
+          <div class="rounded-lg p-3 bg-emerald-100 border border-emerald-300">
+            <div class="text-emerald-700 text-xs">Berhasil Update</div>
+            <div class="text-xl font-extrabold text-emerald-800">${updated.length}</div>
+          </div>
+          <div class="rounded-lg p-3 bg-rose-100 border border-rose-300">
+            <div class="text-rose-700 text-xs">Tiket Tidak Ada</div>
+            <div class="text-xl font-extrabold text-rose-800">${notFound.length}</div>
+          </div>
+          <div class="rounded-lg p-3 bg-amber-100 border border-amber-300">
+            <div class="text-amber-700 text-xs">Data Invalid</div>
+            <div class="text-xl font-extrabold text-amber-800">${invalid.length}</div>
+          </div>
+          <div class="rounded-lg p-3 bg-slate-100 border border-slate-300">
+            <div class="text-slate-700 text-xs">Total Diproses</div>
+            <div class="text-xl font-extrabold text-slate-800">${total}</div>
+          </div>
+        </div>
+      `;
+
+      if (updated.length > 0) {
+        content += `<div class="mb-3"><strong>Berhasil diupdate:</strong></div>`;
+        content += `<div class="space-y-1 max-h-32 overflow-y-auto text-xs">`;
+        updated.slice(0, 20).forEach(u => {
+          content += `<div class="flex justify-between bg-white rounded p-2 border">
+            <span class="font-semibold">${u.id} — ${u.name}</span>
+            <span class="text-emerald-600">${u.old} → ${u.new} hari</span>
+          </div>`;
+        });
+        if (updated.length > 20) {
+          content += `<div class="text-slate-500 text-center">+ ${updated.length - 20} lainnya...</div>`;
+        }
+        content += `</div>`;
+      }
+
+      if (notFound.length > 0) {
+        content += `<div class="mt-3 text-xs"><strong>Tiket tidak ditemukan:</strong> ${notFound.slice(0, 10).join(', ')}${notFound.length > 10 ? ` (+${notFound.length - 10} lainnya)` : ''}</div>`;
+      }
+
+      if (invalid.length > 0) {
+        content += `<div class="mt-3 text-xs"><strong>Data invalid:</strong></div>`;
+        content += `<div class="text-xs text-amber-700 max-h-20 overflow-y-auto">${invalid.slice(0, 5).join('<br>')}${invalid.length > 5 ? `<br>+ ${invalid.length - 5} error lainnya...` : ''}</div>`;
+      }
+
+      stats.innerHTML = content;
+      box.classList.remove('hidden');
+    }
+
     // Reset features
     $('btnResetCounter').addEventListener('click', () => {
       const ok = confirm('Reset penomoran ke FT0001? Data tiket tidak dihapus. ID baru akan otomatis menghindari bentrok dengan ID yang sudah ada.');
@@ -1038,5 +1204,5 @@
       if (ed) ed.value = new Date().toISOString().split('T')[0];
     })();
   </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'989570a0f1da0fad',t:'MTc1OTU4ODg4NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98958d288453b5e7',t:'MTc1OTU5MDA1My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
